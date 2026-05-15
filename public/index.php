@@ -1,9 +1,9 @@
 <?php
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__.'/../vendor/autoload.php';
 
 use App\Example;
 
-$example = new Example();
+$example = new Example;
 $name = isset($_GET['name']) && $_GET['name'] !== '' ? htmlspecialchars($_GET['name']) : 'Iván';
 $greeting = $example->welcome($name);
 ?>

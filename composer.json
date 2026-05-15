@@ -9,6 +9,11 @@
         },
         "files": ["src/helpers.php"]
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Test\\": "tests/"
+        }
+    },
     "authors": [
         {
             "name": "Ivan Portillo",
@@ -17,14 +22,26 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "phpunit/phpunit": "^9.5",
         "vlucas/phpdotenv": "^5.5",
         "symfony/var-dumper": "^6.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^2.0",
+        "laravel/pint": "^1.0",
+        "phpstan/phpstan": "^1.0",
+        "rector/rector": "^1.0"
     },
     "scripts": {
         "start": "php -S localhost:8000 -t public",
         "test": "composer test:unit && composer test:types",
-        "lint": "composer lint",
-        "refactor": "composer refacto"
+        "test:unit": "vendor/bin/pest",
+        "test:types": "vendor/bin/phpstan analyse",
+        "lint": "vendor/bin/pint",
+        "refacto": "vendor/bin/rector"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
     }
 }
